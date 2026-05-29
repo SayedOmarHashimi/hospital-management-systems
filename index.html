@@ -6,520 +6,502 @@
 <title>Hospital Management System — Sayed Hashimi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root {
-  --ink: #0b1220;
-  --ink-mid: #1a2540;
-  --ink-light: #243356;
-  --slate: #2e4270;
-  --sky: #4a7fbd;
-  --aqua: #38b2ac;
-  --aqua-dim: #2a8a85;
-  --silver: #c8d6e8;
-  --silver-dim: #8fa5c2;
-  --white: #f0f5fc;
-  --accent: #e8c87a;
-  --accent-dim: #b8963a;
-  --danger: #e07070;
-  --success: #5bbf8a;
-  --warn: #e8a87a;
-  --border: rgba(74, 127, 189, 0.18);
-  --glass: rgba(26, 37, 64, 0.72);
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Outfit', system-ui, sans-serif;
+  --ink:        #070d1a;
+  --ink-mid:    #0e1828;
+  --ink-card:   #101d30;
+  --ink-raised: #132138;
+  --border:     rgba(99, 155, 210, 0.14);
+  --border-hi:  rgba(99, 155, 210, 0.32);
+  --sky:        #5b9bd5;
+  --sky-dim:    #3a6fa0;
+  --teal:       #34d1bf;
+  --teal-dim:   #239e8f;
+  --gold:       #e8c86a;
+  --gold-dim:   #b89840;
+  --silver:     #c4d4e8;
+  --silver-dim: #7a95b5;
+  --white:      #edf3fb;
+  --success:    #52c98a;
+  --danger:     #e06868;
+  --warn:       #e8a860;
+  --purple:     #9b82d4;
+  --glass:      rgba(14, 24, 40, 0.75);
+  --glow-teal:  rgba(52, 209, 191, 0.12);
+  --glow-sky:   rgba(91, 155, 213, 0.10);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --radius:  14px;
+  --radius-sm: 8px;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
   background: var(--ink);
   color: var(--white);
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ── BACKGROUND ── */
 .bg-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
+  position: fixed; inset: 0; z-index: -2;
   background:
-    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(74,127,189,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(56,178,172,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 70% at 5% -5%,  rgba(91,155,213,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 95% 100%, rgba(52,209,191,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%,  rgba(14,24,40,0.6)   0%, transparent 100%),
     var(--ink);
 }
 .grid-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+  position: fixed; inset: 0; z-index: -1;
   background-image:
-    linear-gradient(rgba(74,127,189,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(74,127,189,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(91,155,213,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,155,213,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 /* ── PROGRESS BAR ── */
 #progress {
-  position: fixed;
-  top: 0; left: 0;
-  height: 2px;
-  width: 0%;
-  background: linear-gradient(90deg, var(--aqua), var(--accent));
-  z-index: 300;
-  transition: width 0.1s linear;
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--sky), var(--gold));
+  z-index: 500;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 8px rgba(52,209,191,0.5);
 }
 
-/* ── NAV ── */
+/* ── NAVIGATION ── */
 nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 3rem;
-  background: rgba(11, 18, 32, 0.85);
-  backdrop-filter: blur(16px);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 400;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3.5rem;
+  height: 68px;
+  background: rgba(7, 13, 26, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--border);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+nav.scrolled {
+  background: rgba(7,13,26,0.96);
+  box-shadow: 0 4px 32px rgba(0,0,0,0.35);
 }
 .nav-brand {
+  display: flex; align-items: center; gap: 0.75rem;
+  text-decoration: none;
+}
+.nav-brand-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--teal), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(52,209,191,0.3);
+}
+.nav-brand-text {
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--accent);
-  letter-spacing: 0.03em;
-  text-decoration: none;
+  font-size: 1rem; font-weight: 500;
+  color: var(--white); letter-spacing: 0.01em;
 }
-.nav-links {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-}
+.nav-brand-text span { color: var(--teal); }
+.nav-links { display: flex; gap: 0.25rem; list-style: none; }
 .nav-links a {
-  color: var(--silver-dim);
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color 0.2s;
+  display: block; padding: 0.45rem 0.9rem;
+  color: var(--silver-dim); text-decoration: none;
+  font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
 }
-.nav-links a:hover { color: var(--aqua); }
+.nav-links a:hover { color: var(--teal); background: rgba(52,209,191,0.07); }
+.nav-links a.active { color: var(--teal); background: rgba(52,209,191,0.1); }
+.nav-cta {
+  padding: 0.45rem 1.1rem;
+  background: rgba(52,209,191,0.12);
+  border: 1px solid rgba(52,209,191,0.3);
+  border-radius: 6px; color: var(--teal) !important;
+}
+.nav-cta:hover { background: rgba(52,209,191,0.2) !important; }
 
 /* ── HERO ── */
 .hero {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 9rem 3rem 6rem;
-  max-width: 1100px;
-  margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 10rem 3.5rem 6rem;
+  max-width: 1160px; margin: 0 auto;
   position: relative;
 }
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--aqua);
-  margin-bottom: 1.5rem;
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 1.75rem;
+  opacity: 0; transform: translateY(16px);
+  animation: fadeUp 0.7s 0.2s forwards;
 }
-.hero-tag::before {
-  content: '';
-  display: block;
-  width: 28px;
-  height: 1px;
-  background: var(--aqua);
+.hero-eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal); box-shadow: 0 0 8px var(--teal);
+}
+.hero-eyebrow-line {
+  width: 32px; height: 1px; background: var(--teal); opacity: 0.6;
 }
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 6.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  color: var(--white);
-  margin-bottom: 0.3rem;
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  font-weight: 400; line-height: 1.02;
+  letter-spacing: -0.01em;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 0.8s 0.35s forwards;
 }
-.hero h1 em {
-  font-style: italic;
-  color: var(--accent);
-}
+.hero h1 .line-1 { color: var(--white); display: block; }
+.hero h1 .line-2 { color: var(--gold); font-style: italic; display: block; }
+.hero h1 .line-3 { color: var(--silver-dim); font-weight: 400; display: block; }
 .hero-sub {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 300;
-  color: var(--silver-dim);
-  max-width: 600px;
-  margin: 1.5rem 0 2.5rem;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 300; color: var(--silver-dim);
+  max-width: 560px; margin: 1.75rem 0 3rem;
+  line-height: 1.85;
+  opacity: 0; transform: translateY(16px);
+  animation: fadeUp 0.8s 0.55s forwards;
 }
 .hero-meta {
-  display: flex;
-  gap: 2.5rem;
-  flex-wrap: wrap;
+  display: flex; gap: 0; flex-wrap: wrap;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; width: fit-content;
+  opacity: 0; transform: translateY(16px);
+  animation: fadeUp 0.8s 0.7s forwards;
 }
 .meta-item {
-  display: flex;
-  flex-direction: column;
+  padding: 1rem 1.6rem;
+  border-right: 1px solid var(--border);
 }
+.meta-item:last-child { border-right: none; }
 .meta-label {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--silver-dim);
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--silver-dim); margin-bottom: 0.2rem;
 }
 .meta-value {
-  font-size: 0.95rem;
-  color: var(--white);
-  font-weight: 400;
+  font-size: 0.88rem; font-weight: 500; color: var(--white);
 }
 .hero-scroll {
-  position: absolute;
-  bottom: 3rem;
-  left: 3rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--silver-dim);
+  position: absolute; bottom: 3.5rem; left: 3.5rem;
+  display: flex; align-items: center; gap: 0.9rem;
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--silver-dim);
+  opacity: 0; animation: fadeIn 1s 1.2s forwards;
 }
-.scroll-line {
-  width: 40px;
-  height: 1px;
-  background: var(--silver-dim);
-  animation: scrollPulse 2s ease-in-out infinite;
+.scroll-mouse {
+  width: 22px; height: 34px; border: 1.5px solid var(--border-hi);
+  border-radius: 11px; display: flex; justify-content: center; padding-top: 6px;
 }
-@keyframes scrollPulse {
-  0%,100% { width: 40px; opacity: 1; }
-  50% { width: 60px; opacity: 0.5; }
+.scroll-dot {
+  width: 3px; height: 6px; background: var(--teal); border-radius: 2px;
+  animation: scrollBob 2s ease-in-out infinite;
+}
+@keyframes scrollBob {
+  0%,100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(6px); opacity: 0.4; }
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
 }
 
 /* ── SECTIONS ── */
-section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 5rem 3rem;
+.section-wrapper {
+  max-width: 1160px; margin: 0 auto; padding: 6rem 3.5rem;
 }
-.section-label {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--aqua);
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+.section-header { margin-bottom: 3.5rem; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 1rem;
 }
-.section-label::after {
-  content: '';
-  flex: 1;
-  max-width: 40px;
-  height: 1px;
-  background: var(--aqua);
-  opacity: 0.5;
+.section-eyebrow::before {
+  content: ''; width: 20px; height: 1px; background: var(--teal);
 }
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 300;
-  color: var(--white);
-  line-height: 1.15;
-  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 400; color: var(--white);
+  line-height: 1.1; margin-bottom: 1.1rem;
 }
 .section-body {
-  font-size: 0.95rem;
-  color: var(--silver-dim);
-  max-width: 680px;
-  line-height: 1.8;
+  font-size: 0.95rem; font-weight: 300;
+  color: var(--silver-dim); max-width: 640px; line-height: 1.85;
 }
 
 /* ── DIVIDER ── */
 .divider {
-  width: 100%;
+  max-width: 1160px; margin: 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
-  margin: 0 3rem;
-  max-width: 1040px;
+  background: linear-gradient(90deg, transparent 0%, var(--border) 20%, var(--border) 80%, transparent 100%);
 }
 
 /* ── STATS ROW ── */
 .stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden;
-  margin-top: 3rem;
 }
 .stat-card {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  padding: 2rem 1.5rem;
-  text-align: center;
+  background: var(--glass); backdrop-filter: blur(12px);
+  padding: 2.25rem 1.75rem; text-align: center;
+  border-right: 1px solid var(--border);
+  transition: background 0.25s;
 }
+.stat-card:last-child { border-right: none; }
+.stat-card:hover { background: rgba(20,35,60,0.85); }
 .stat-number {
   font-family: var(--font-display);
-  font-size: 2.8rem;
-  font-weight: 300;
-  color: var(--accent);
-  line-height: 1;
-  margin-bottom: 0.4rem;
+  font-size: 3rem; font-weight: 400;
+  line-height: 1; margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--gold), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .stat-label {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--silver-dim);
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver-dim);
+}
+.stat-sublabel {
+  font-size: 0.68rem; color: var(--teal); margin-top: 0.2rem; opacity: 0.7;
 }
 
 /* ── OVERVIEW CARDS ── */
 .overview-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
 }
 .overview-card {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
+  background: var(--ink-card);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.8rem 2rem;
+  border-radius: var(--radius); padding: 2rem 2.25rem;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
 }
+.overview-card::after {
+  content: ''; position: absolute;
+  inset: 0; border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(52,209,191,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.overview-card:hover {
+  border-color: var(--border-hi);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px var(--border-hi);
+}
+.card-icon-wrap {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; margin-bottom: 1.1rem;
+}
+.card-icon-wrap.teal { background: rgba(52,209,191,0.12); }
+.card-icon-wrap.gold { background: rgba(232,200,106,0.12); }
+.card-icon-wrap.sky  { background: rgba(91,155,213,0.12); }
+.card-icon-wrap.warn { background: rgba(232,168,96,0.12); }
 .overview-card h3 {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 400;
-  color: var(--white);
-  margin-bottom: 0.6rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.overview-card h3 .icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: rgba(56,178,172,0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
+  font-size: 1.1rem; font-weight: 500;
+  color: var(--white); margin-bottom: 0.6rem;
 }
 .overview-card p {
-  font-size: 0.88rem;
-  color: var(--silver-dim);
-  line-height: 1.7;
+  font-size: 0.88rem; font-weight: 300;
+  color: var(--silver-dim); line-height: 1.8;
 }
 
-/* ── DATASET TABLES ── */
+/* ── DATASET ── */
 .dataset-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 2.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
 }
 .dataset-card {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.4rem 1.5rem;
-  transition: border-color 0.2s, transform 0.2s;
+  background: var(--ink-card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.6rem 1.75rem;
+  transition: border-color 0.25s, transform 0.25s;
+  position: relative;
 }
-.dataset-card:hover {
-  border-color: var(--aqua);
-  transform: translateY(-2px);
+.dataset-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+.dataset-card.highlight {
+  background: rgba(52,209,191,0.05);
+  border-color: rgba(52,209,191,0.22);
 }
-.dataset-card h4 {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--aqua);
-  margin-bottom: 0.5rem;
+.dataset-name {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 0.65rem;
 }
-.dataset-card .rows {
+.dataset-rows {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  color: var(--accent);
-  font-weight: 300;
-  line-height: 1;
-  margin-bottom: 0.3rem;
+  font-size: 2.2rem; font-weight: 400;
+  color: var(--gold); line-height: 1; margin-bottom: 0.5rem;
 }
+.dataset-card.highlight .dataset-rows { color: var(--silver); }
 .dataset-card p {
-  font-size: 0.8rem;
-  color: var(--silver-dim);
+  font-size: 0.8rem; font-weight: 300;
+  color: var(--silver-dim); line-height: 1.65;
+}
+.dataset-badge {
+  display: inline-block; margin-top: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  background: rgba(52,209,191,0.1); border-radius: 20px;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--teal);
 }
 
-/* ── CHART SECTION ── */
+/* ── TECH CHIPS ── */
+.tech-row {
+  display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2.5rem;
+}
+.tech-chip {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  background: rgba(91,155,213,0.08);
+  border: 1px solid var(--border); border-radius: 100px;
+  font-size: 0.78rem; font-weight: 500; color: var(--silver);
+  transition: border-color 0.2s, background 0.2s;
+}
+.tech-chip:hover { border-color: var(--border-hi); background: rgba(91,155,213,0.14); }
+
+/* ── CHARTS ── */
 .charts-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
 }
 .chart-card {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.8rem 2rem;
+  background: var(--ink-card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  transition: border-color 0.25s;
 }
-.chart-card.wide {
-  grid-column: 1 / -1;
-}
+.chart-card:hover { border-color: var(--border-hi); }
+.chart-card.wide { grid-column: 1 / -1; }
+.chart-header { margin-bottom: 1.25rem; }
 .chart-title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: var(--white);
+  font-size: 1.05rem; font-weight: 500; color: var(--white);
   margin-bottom: 0.3rem;
 }
 .chart-desc {
-  font-size: 0.78rem;
-  color: var(--silver-dim);
-  margin-bottom: 1.2rem;
+  font-size: 0.78rem; font-weight: 300;
+  color: var(--silver-dim); line-height: 1.5;
 }
-.chart-wrap {
-  position: relative;
-  height: 220px;
-}
-.chart-wrap.tall {
-  height: 280px;
-}
+.chart-wrap { position: relative; height: 220px; }
+.chart-wrap.tall { height: 280px; }
 
 /* ── FINDINGS ── */
 .findings-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 2.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
 }
 .finding-card {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.6rem;
-  position: relative;
-  overflow: hidden;
+  background: var(--ink-card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.75rem 1.75rem; position: relative; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
-.finding-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
+.finding-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
 }
-.finding-card.green::before { background: var(--success); }
-.finding-card.amber::before { background: var(--accent); }
-.finding-card.red::before { background: var(--danger); }
-.finding-card.blue::before { background: var(--sky); }
-.finding-card.teal::before { background: var(--aqua); }
-.finding-card.purple::before { background: #9b7fd4; }
+.finding-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.finding-card.green .finding-accent { background: linear-gradient(90deg, var(--success), #34a86a); }
+.finding-card.amber .finding-accent { background: linear-gradient(90deg, var(--gold), var(--warn)); }
+.finding-card.red   .finding-accent { background: linear-gradient(90deg, var(--danger), #c04040); }
+.finding-card.blue  .finding-accent { background: linear-gradient(90deg, var(--sky), #2a5a90); }
+.finding-card.teal  .finding-accent { background: linear-gradient(90deg, var(--teal), var(--sky)); }
+.finding-card.purple .finding-accent { background: linear-gradient(90deg, var(--purple), #6a50b0); }
+.finding-card:hover { border-color: var(--border-hi); }
 .finding-number {
   font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 300;
-  line-height: 1;
-  margin-bottom: 0.4rem;
+  font-size: 2.6rem; font-weight: 400; line-height: 1; margin-bottom: 0.5rem;
 }
-.finding-card.green .finding-number { color: var(--success); }
-.finding-card.amber .finding-number { color: var(--accent); }
-.finding-card.red .finding-number { color: var(--danger); }
-.finding-card.blue .finding-number { color: var(--sky); }
-.finding-card.teal .finding-number { color: var(--aqua); }
-.finding-card.purple .finding-number { color: #9b7fd4; }
+.finding-card.green  .finding-number { color: var(--success); }
+.finding-card.amber  .finding-number { color: var(--gold); }
+.finding-card.red    .finding-number { color: var(--danger); }
+.finding-card.blue   .finding-number { color: var(--sky); }
+.finding-card.teal   .finding-number { color: var(--teal); }
+.finding-card.purple .finding-number { color: var(--purple); }
 .finding-title {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--white);
-  margin-bottom: 0.4rem;
+  font-size: 0.83rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem;
 }
 .finding-body {
-  font-size: 0.78rem;
-  color: var(--silver-dim);
-  line-height: 1.6;
-}
-
-/* ── TECH STACK ── */
-.tech-row {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-.tech-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
-  background: rgba(74,127,189,0.1);
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--silver);
-  letter-spacing: 0.03em;
+  font-size: 0.8rem; font-weight: 300;
+  color: var(--silver-dim); line-height: 1.7;
 }
 
 /* ── FOOTER ── */
-footer {
+.footer-wrapper {
+  max-width: 1160px; margin: 0 auto;
+  padding: 2.5rem 3.5rem;
   border-top: 1px solid var(--border);
-  padding: 2.5rem 3rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.25rem;
 }
+.footer-left {}
 .footer-name {
   font-family: var(--font-display);
-  font-size: 1rem;
-  color: var(--accent);
+  font-size: 1.05rem; font-weight: 500; color: var(--gold);
 }
-.footer-meta {
-  font-size: 0.78rem;
-  color: var(--silver-dim);
+.footer-sub {
+  font-size: 0.78rem; font-weight: 300;
+  color: var(--silver-dim); margin-top: 0.2rem;
+}
+.footer-right {
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.footer-badge {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 500; color: var(--silver-dim);
+}
+.footer-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--teal);
+  box-shadow: 0 0 6px var(--teal);
 }
 
 /* ── SCROLL REVEAL ── */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
+              transform 0.65s cubic-bezier(0.16,1,0.3,1);
 }
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  section { padding: 3.5rem 1.5rem; }
-  .stats-row { grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) {
+  nav { padding: 0 2rem; }
+  .section-wrapper { padding: 4.5rem 2rem; }
+  .hero { padding: 9rem 2rem 5rem; }
+  .hero-scroll { left: 2rem; }
   .overview-grid { grid-template-columns: 1fr; }
+  .dataset-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .findings-grid { grid-template-columns: 1fr 1fr; }
   .charts-grid { grid-template-columns: 1fr; }
   .charts-grid .chart-card.wide { grid-column: 1; }
-  .findings-grid { grid-template-columns: 1fr; }
-  .dataset-grid { grid-template-columns: 1fr 1fr; }
+  .footer-wrapper { padding: 2rem; }
+}
+@media (max-width: 640px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
   .hero { padding: 8rem 1.5rem 5rem; }
   .hero-scroll { left: 1.5rem; }
+  .section-wrapper { padding: 3.5rem 1.5rem; }
+  .hero-meta { flex-direction: column; width: 100%; }
+  .meta-item { border-right: none !important; border-bottom: 1px solid var(--border); }
+  .meta-item:last-child { border-bottom: none; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .dataset-grid { grid-template-columns: 1fr; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .footer-wrapper { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
 }
 </style>
 </head>
@@ -529,137 +511,166 @@ footer {
 <div class="bg-canvas"></div>
 <div class="grid-overlay"></div>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-brand" href="#">Hospital BI System</a>
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <div class="nav-brand-icon">＋</div>
+    <span class="nav-brand-text">Hospital <span>BI</span></span>
+  </a>
   <ul class="nav-links">
-    <li><a href="#overview">Overview</a></li>
-    <li><a href="#data">Data</a></li>
-    <li><a href="#analytics">Analytics</a></li>
-    <li><a href="#findings">Findings</a></li>
+    <li><a href="#overview" data-section="overview">Overview</a></li>
+    <li><a href="#data"     data-section="data">Dataset</a></li>
+    <li><a href="#analytics" data-section="analytics">Analytics</a></li>
+    <li><a href="#findings" data-section="findings" class="nav-cta">Findings</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
+<!-- ── HERO ── -->
 <div class="hero">
-  <div class="hero-tag">MIS 183 · Final Project · Sacramento State</div>
-  <h1>Hospital<br/><em>Management</em><br/>System</h1>
-  <p class="hero-sub">A centralized Business Intelligence solution transforming fragmented hospital data into actionable clinical and financial insights.</p>
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-dot"></div>
+    MIS 183 · Final Project · Sacramento State
+    <div class="hero-eyebrow-line"></div>
+  </div>
+  <h1>
+    <span class="line-1">Hospital</span>
+    <span class="line-2">Management</span>
+    <span class="line-3">System</span>
+  </h1>
+  <p class="hero-sub">A centralized Business Intelligence solution transforming fragmented hospital data into actionable clinical and financial insights — built on a fully integrated data warehouse.</p>
   <div class="hero-meta">
     <div class="meta-item">
-      <span class="meta-label">Analyst</span>
-      <span class="meta-value">Sayed Hashimi</span>
+      <div class="meta-label">Analyst</div>
+      <div class="meta-value">Sayed Hashimi</div>
     </div>
     <div class="meta-item">
-      <span class="meta-label">Delivered</span>
-      <span class="meta-value">December 2025</span>
+      <div class="meta-label">Delivered</div>
+      <div class="meta-value">December 2025</div>
     </div>
     <div class="meta-item">
-      <span class="meta-label">Tools</span>
-      <span class="meta-value">Tableau · Excel · SQL</span>
+      <div class="meta-label">Tools</div>
+      <div class="meta-value">Tableau · Excel · SQL</div>
     </div>
     <div class="meta-item">
-      <span class="meta-label">Dashboards</span>
-      <span class="meta-value">8 Interactive Views</span>
+      <div class="meta-label">Dashboards</div>
+      <div class="meta-value">8 Interactive Views</div>
     </div>
   </div>
   <div class="hero-scroll">
-    <div class="scroll-line"></div>
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
     Scroll to explore
   </div>
 </div>
 
-<!-- STATS -->
-<section>
+<!-- ── STATS ── -->
+<div class="section-wrapper" style="padding-top:0; padding-bottom:6rem;">
   <div class="stats-row reveal">
     <div class="stat-card">
-      <div class="stat-number">200</div>
+      <div class="stat-number" data-target="200" data-prefix="">200</div>
       <div class="stat-label">Appointments</div>
+      <div class="stat-sublabel">Across 3 branches</div>
     </div>
     <div class="stat-card">
-      <div class="stat-number">$551K</div>
+      <div class="stat-number" data-target="551" data-prefix="$" data-suffix="K">$551K</div>
       <div class="stat-label">Total Billing</div>
+      <div class="stat-sublabel">Revenue tracked</div>
     </div>
     <div class="stat-card">
-      <div class="stat-number">10</div>
+      <div class="stat-number" data-target="10" data-prefix="">10</div>
       <div class="stat-label">Physicians</div>
+      <div class="stat-sublabel">Across specialties</div>
     </div>
     <div class="stat-card">
-      <div class="stat-number">8</div>
+      <div class="stat-number" data-target="8" data-prefix="">8</div>
       <div class="stat-label">BI Dashboards</div>
+      <div class="stat-sublabel">Interactive views</div>
     </div>
   </div>
-</section>
+</div>
 
 <div class="divider"></div>
 
-<!-- OVERVIEW -->
+<!-- ── OVERVIEW ── -->
 <section id="overview">
-  <div class="section-label">Project Overview</div>
-  <h2 class="section-title reveal">From Fragmented Records<br/>to Unified Intelligence</h2>
-  <p class="section-body reveal">The existing hospital workflow relied on siloed, department-level data management — patient records, appointments, and billing handled independently with no central visibility. This project replaces that with a fully integrated BI pipeline delivering real-time analytics across all hospital operations.</p>
-
+<div class="section-wrapper">
+  <div class="section-header">
+    <div class="section-eyebrow">Project Overview</div>
+    <h2 class="section-title reveal">From Fragmented Records<br/>to Unified Intelligence</h2>
+    <p class="section-body reveal">The existing hospital workflow relied on siloed, department-level data management — patient records, appointments, and billing handled independently with no central visibility. This project replaces that with a fully integrated BI pipeline delivering real-time analytics across all hospital operations.</p>
+  </div>
   <div class="overview-grid">
     <div class="overview-card reveal">
-      <h3><span class="icon">⚠️</span> The Problem</h3>
+      <div class="card-icon-wrap warn">⚠️</div>
+      <h3>The Problem</h3>
       <p>Fragmented manual reporting caused delayed communication between departments, limited visibility into overall performance, and inefficient resource allocation. Decision-makers lacked a unified view of clinical and financial operations.</p>
     </div>
     <div class="overview-card reveal">
-      <h3><span class="icon">✦</span> The Solution</h3>
+      <div class="card-icon-wrap teal">✦</div>
+      <h3>The Solution</h3>
       <p>A centralized data warehouse integrating patient, doctor, appointment, treatment, and billing data — surfaced through 8 Tableau dashboards covering financial performance, operational efficiency, patient demographics, and treatment utilization.</p>
     </div>
     <div class="overview-card reveal">
-      <h3><span class="icon">⚙️</span> Architecture</h3>
+      <div class="card-icon-wrap sky">⚙</div>
+      <h3>Architecture</h3>
       <p>Data flows through an ETL pipeline from 5 source tables into a unified schema. Entity relationships were modeled via ER diagram and relational schema before being connected in Tableau for near-real-time reporting.</p>
     </div>
     <div class="overview-card reveal">
-      <h3><span class="icon">📈</span> Business Impact</h3>
+      <div class="card-icon-wrap gold">📈</div>
+      <h3>Business Impact</h3>
       <p>The BI solution enables improved patient flow management, stronger financial oversight, and data-driven planning — replacing ad hoc reporting with a scalable, centralized analytical foundation.</p>
     </div>
   </div>
+</div>
 </section>
 
 <div class="divider"></div>
 
-<!-- DATA -->
+<!-- ── DATASET ── -->
 <section id="data">
-  <div class="section-label">Dataset Architecture</div>
-  <h2 class="section-title reveal">Five Integrated<br/>Source Tables</h2>
-  <p class="section-body reveal">The Hospital Management Dataset was sourced from Kaggle and represents a simulated multi-table hospital information system. Each table serves a distinct analytical function within the unified data model.</p>
-
+<div class="section-wrapper">
+  <div class="section-header">
+    <div class="section-eyebrow">Dataset Architecture</div>
+    <h2 class="section-title reveal">Five Integrated<br/>Source Tables</h2>
+    <p class="section-body reveal">The Hospital Management Dataset was sourced from Kaggle and represents a simulated multi-table hospital information system. Each table serves a distinct analytical function within the unified data model.</p>
+  </div>
   <div class="dataset-grid">
     <div class="dataset-card reveal">
-      <h4>Patients.csv</h4>
-      <div class="rows">50</div>
+      <div class="dataset-name">Patients.csv</div>
+      <div class="dataset-rows">50</div>
       <p>Age segmentation, gender distribution, insurance provider analysis, and geographic density mapping.</p>
+      <span class="dataset-badge">Core Entity</span>
     </div>
     <div class="dataset-card reveal">
-      <h4>Doctors.csv</h4>
-      <div class="rows">10</div>
+      <div class="dataset-name">Doctors.csv</div>
+      <div class="dataset-rows">10</div>
       <p>Workload evaluation, branch-level insights, specialization performance, and experience analytics.</p>
+      <span class="dataset-badge">Core Entity</span>
     </div>
     <div class="dataset-card reveal">
-      <h4>Appointments.csv</h4>
-      <div class="rows">200</div>
+      <div class="dataset-name">Appointments.csv</div>
+      <div class="dataset-rows">200</div>
       <p>Appointment trend analysis, no-show and cancellation tracking, scheduling efficiency metrics.</p>
+      <span class="dataset-badge">Junction Table</span>
     </div>
     <div class="dataset-card reveal">
-      <h4>Treatments.csv</h4>
-      <div class="rows">200</div>
+      <div class="dataset-name">Treatments.csv</div>
+      <div class="dataset-rows">200</div>
       <p>Treatment demand analysis, cost evaluation by type, and linkage of clinical procedures to billing.</p>
+      <span class="dataset-badge">Clinical Data</span>
     </div>
     <div class="dataset-card reveal">
-      <h4>Billing.csv</h4>
-      <div class="rows">200</div>
+      <div class="dataset-name">Billing.csv</div>
+      <div class="dataset-rows">200</div>
       <p>Financial performance, revenue breakdowns by branch and payment method, outstanding balance tracking.</p>
+      <span class="dataset-badge">Financial Data</span>
     </div>
-    <div class="dataset-card reveal" style="background: rgba(56,178,172,0.06); border-color: rgba(56,178,172,0.25);">
-      <h4 style="color: var(--accent);">Relationships</h4>
-      <div class="rows" style="color: var(--silver);">5</div>
+    <div class="dataset-card highlight reveal">
+      <div class="dataset-name" style="color:var(--gold)">Relationships</div>
+      <div class="dataset-rows">5</div>
       <p>Patients → Appointments → Treatments → Billing, with Doctors linked via Appointments. Fully normalized schema.</p>
+      <span class="dataset-badge" style="background:rgba(232,200,106,0.1);color:var(--gold);">Normalized Schema</span>
     </div>
   </div>
-
   <div class="tech-row reveal">
     <span class="tech-chip">📊 Tableau</span>
     <span class="tech-chip">📁 Microsoft Excel</span>
@@ -668,210 +679,290 @@ footer {
     <span class="tech-chip">🗺️ Geocoding (Apple Maps)</span>
     <span class="tech-chip">📐 ER Diagram</span>
   </div>
+</div>
 </section>
 
 <div class="divider"></div>
 
-<!-- ANALYTICS -->
+<!-- ── ANALYTICS ── -->
 <section id="analytics">
-  <div class="section-label">Interactive Analytics</div>
-  <h2 class="section-title reveal">Live Data Visualizations</h2>
-  <p class="section-body reveal">Built directly from the project's source CSV files. Each chart reflects the actual dataset used in the Tableau dashboards.</p>
-
+<div class="section-wrapper">
+  <div class="section-header">
+    <div class="section-eyebrow">Interactive Analytics</div>
+    <h2 class="section-title reveal">Live Data Visualizations</h2>
+    <p class="section-body reveal">Built directly from the project's source CSV files. Each chart reflects the actual dataset used in the Tableau dashboards — hover for exact values.</p>
+  </div>
   <div class="charts-grid">
 
-    <!-- Revenue by Branch -->
     <div class="chart-card reveal">
-      <div class="chart-title">Revenue by Hospital Branch</div>
-      <div class="chart-desc">Total billing amount across three hospital locations</div>
+      <div class="chart-header">
+        <div class="chart-title">Revenue by Hospital Branch</div>
+        <div class="chart-desc">Total billing amount across three hospital locations</div>
+      </div>
       <div class="chart-wrap"><canvas id="branchChart"></canvas></div>
     </div>
 
-    <!-- Payment Status -->
     <div class="chart-card reveal">
-      <div class="chart-title">Payment Status Breakdown</div>
-      <div class="chart-desc">Distribution of paid, pending, and failed transactions</div>
+      <div class="chart-header">
+        <div class="chart-title">Payment Status Breakdown</div>
+        <div class="chart-desc">Distribution of paid, pending, and failed transactions</div>
+      </div>
       <div class="chart-wrap"><canvas id="paymentChart"></canvas></div>
     </div>
 
-    <!-- Appointment Status -->
     <div class="chart-card reveal">
-      <div class="chart-title">Appointment Status Distribution</div>
-      <div class="chart-desc">Completed, scheduled, cancelled, and no-show rates</div>
+      <div class="chart-header">
+        <div class="chart-title">Appointment Status Distribution</div>
+        <div class="chart-desc">Completed, scheduled, cancelled, and no-show rates</div>
+      </div>
       <div class="chart-wrap"><canvas id="apptStatusChart"></canvas></div>
     </div>
 
-    <!-- Treatment Volume -->
     <div class="chart-card reveal">
-      <div class="chart-title">Treatment Volume by Type</div>
-      <div class="chart-desc">Count of each treatment performed across the dataset</div>
+      <div class="chart-header">
+        <div class="chart-title">Treatment Volume by Type</div>
+        <div class="chart-desc">Count of each treatment performed across the dataset</div>
+      </div>
       <div class="chart-wrap"><canvas id="treatChart"></canvas></div>
     </div>
 
-    <!-- Monthly Appointments -->
     <div class="chart-card wide reveal">
-      <div class="chart-title">Monthly Appointment Volume</div>
-      <div class="chart-desc">Total appointments scheduled per month — reveals peak periods and seasonal patterns</div>
+      <div class="chart-header">
+        <div class="chart-title">Monthly Appointment Volume</div>
+        <div class="chart-desc">Total appointments scheduled per month — reveals peak periods and seasonal patterns</div>
+      </div>
       <div class="chart-wrap tall"><canvas id="monthlyChart"></canvas></div>
     </div>
 
-    <!-- Doctor Workload -->
     <div class="chart-card wide reveal">
-      <div class="chart-title">Physician Workload Distribution</div>
-      <div class="chart-desc">Total appointments handled per doctor — highlights uneven workload distribution</div>
+      <div class="chart-header">
+        <div class="chart-title">Physician Workload Distribution</div>
+        <div class="chart-desc">Total appointments handled per doctor — highlights uneven workload distribution</div>
+      </div>
       <div class="chart-wrap tall"><canvas id="doctorChart"></canvas></div>
     </div>
 
-    <!-- Insurance Provider -->
     <div class="chart-card reveal">
-      <div class="chart-title">Patients by Insurance Provider</div>
-      <div class="chart-desc">Payer mix distribution across the patient population</div>
+      <div class="chart-header">
+        <div class="chart-title">Patients by Insurance Provider</div>
+        <div class="chart-desc">Payer mix distribution across the patient population</div>
+      </div>
       <div class="chart-wrap"><canvas id="insuranceChart"></canvas></div>
     </div>
 
-    <!-- Avg Treatment Cost -->
     <div class="chart-card reveal">
-      <div class="chart-title">Average Cost by Treatment Type</div>
-      <div class="chart-desc">Mean billing amount per treatment category</div>
+      <div class="chart-header">
+        <div class="chart-title">Average Cost by Treatment Type</div>
+        <div class="chart-desc">Mean billing amount per treatment category</div>
+      </div>
       <div class="chart-wrap"><canvas id="costChart"></canvas></div>
     </div>
 
   </div>
+</div>
 </section>
 
 <div class="divider"></div>
 
-<!-- FINDINGS -->
+<!-- ── FINDINGS ── -->
 <section id="findings">
-  <div class="section-label">Key Findings</div>
-  <h2 class="section-title reveal">What the Data Revealed</h2>
-  <p class="section-body reveal">Eight dashboards surfaced critical insights across financial performance, operational efficiency, and clinical utilization patterns.</p>
-
+<div class="section-wrapper">
+  <div class="section-header">
+    <div class="section-eyebrow">Key Findings</div>
+    <h2 class="section-title reveal">What the Data Revealed</h2>
+    <p class="section-body reveal">Eight dashboards surfaced critical insights across financial performance, operational efficiency, and clinical utilization patterns.</p>
+  </div>
   <div class="findings-grid">
     <div class="finding-card green reveal">
+      <div class="finding-accent"></div>
       <div class="finding-number">$410K</div>
       <div class="finding-title">ECG — Highest Revenue Treatment</div>
       <div class="finding-body">Despite having the lowest average cost, ECG generated the most total revenue of any treatment type — making it the highest-margin procedure in the portfolio.</div>
     </div>
     <div class="finding-card amber reveal">
+      <div class="finding-accent"></div>
       <div class="finding-number">$229K</div>
       <div class="finding-title">Central Hospital Leads Revenue</div>
       <div class="finding-body">Central Hospital contributed $229K in billing — 42% of total system revenue — significantly outperforming the two clinic locations.</div>
     </div>
     <div class="finding-card red reveal">
+      <div class="finding-accent"></div>
       <div class="finding-number">26%</div>
       <div class="finding-title">No-Show Rate</div>
       <div class="finding-body">52 of 200 appointments resulted in no-shows. Peaks in January and April suggest seasonal patterns. Therapy appointments had the highest no-show frequency.</div>
     </div>
     <div class="finding-card blue reveal">
+      <div class="finding-accent"></div>
       <div class="finding-number">$181K</div>
       <div class="finding-title">Pediatrics Outstanding Balance</div>
       <div class="finding-body">Pediatrics holds the largest outstanding payment balance at $181K, followed by Dermatology at $143K — indicating billing follow-up priority areas.</div>
     </div>
     <div class="finding-card teal reveal">
+      <div class="finding-accent"></div>
       <div class="finding-number">47</div>
       <div class="finding-title">Pediatrics Patient Load</div>
       <div class="finding-body">Pediatrics doctors manage 47 patients each on average — significantly more than Oncology at 22 — flagging a potential staffing imbalance requiring attention.</div>
     </div>
     <div class="finding-card purple reveal">
+      <div class="finding-accent"></div>
       <div class="finding-number">36%</div>
       <div class="finding-title">MedCare Plus Dominates</div>
       <div class="finding-body">MedCare Plus covers 36% of the patient base, followed by WellnessCorp at 32%, making these two insurers the primary payers driving revenue.</div>
     </div>
   </div>
+</div>
 </section>
 
 <div class="divider"></div>
 
-<!-- FOOTER -->
+<!-- ── FOOTER ── -->
 <footer>
-  <div>
+<div class="footer-wrapper">
+  <div class="footer-left">
     <div class="footer-name">Sayed Hashimi</div>
-    <div class="footer-meta">MIS 183 · Sacramento State · December 2025</div>
+    <div class="footer-sub">MIS 183 · Sacramento State · December 2025</div>
   </div>
-  <div class="footer-meta">Hospital Management System — Business Intelligence Project</div>
+  <div class="footer-right">
+    <div class="footer-badge">
+      <div class="footer-badge-dot"></div>
+      Hospital Management System — BI Project
+    </div>
+  </div>
+</div>
 </footer>
 
 <script>
-// ── PROGRESS BAR ──
+/* ── PROGRESS BAR ── */
+const progressEl = document.getElementById('progress');
 window.addEventListener('scroll', () => {
   const scrolled = window.scrollY;
   const total = document.documentElement.scrollHeight - window.innerHeight;
-  document.getElementById('progress').style.width = (scrolled / total * 100) + '%';
-});
+  progressEl.style.width = (scrolled / total * 100) + '%';
+}, { passive: true });
 
-// ── SCROLL REVEAL ──
-const revealEls = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
+/* ── NAV SCROLL STATE ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── ACTIVE NAV ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
     if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 60);
-      observer.unobserve(e.target);
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.dataset.section === e.target.id && !a.classList.contains('nav-cta'));
+      });
     }
   });
-}, { threshold: 0.1 });
-revealEls.forEach(el => observer.observe(el));
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => sectionObserver.observe(s));
 
-// ── CHART DEFAULTS ──
-const C = Chart.defaults;
-C.color = '#8fa5c2';
-C.font.family = "'Outfit', system-ui, sans-serif";
-C.font.size = 11;
-C.plugins.legend.labels.boxWidth = 10;
-C.plugins.legend.labels.padding = 14;
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 70);
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revealEls.forEach(el => revealObserver.observe(el));
 
-const gridColor = 'rgba(74,127,189,0.1)';
-const tickColor = '#8fa5c2';
+/* ── STAT COUNTER ── */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target, 10);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1400;
+  const start = performance.now();
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(eased * target);
+    el.textContent = prefix + value.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.stat-number[data-target]').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stats-row').forEach(r => counterObserver.observe(r));
 
-function baseScales(axis = 'y') {
+/* ── CHART DEFAULTS ── */
+Chart.defaults.color = '#7a95b5';
+Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+
+const gridColor = 'rgba(91,155,213,0.09)';
+const tickColor = '#7a95b5';
+
+function scales(yFmt) {
   return {
-    x: {
-      ticks: { color: tickColor, font: { size: 10 } },
-      grid: { color: axis === 'x' ? gridColor : 'transparent' }
-    },
+    x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: 'transparent' }, border: { color: 'transparent' } },
     y: {
-      ticks: { color: tickColor, font: { size: 10 } },
+      ticks: { color: tickColor, font: { size: 10 }, callback: yFmt || (v => v) },
       grid: { color: gridColor },
-      border: { dash: [3,3] }
+      border: { dash: [4,4], color: 'transparent' }
     }
   };
 }
 
-// ── 1. REVENUE BY BRANCH ──
+const palette = {
+  teal:   { bg: 'rgba(52,209,191,0.7)',  bd: '#34d1bf' },
+  sky:    { bg: 'rgba(91,155,213,0.7)',  bd: '#5b9bd5' },
+  sky2:   { bg: 'rgba(91,155,213,0.45)', bd: '#5b9bd5' },
+  gold:   { bg: 'rgba(232,200,106,0.7)', bd: '#e8c86a' },
+  purple: { bg: 'rgba(155,130,212,0.7)', bd: '#9b82d4' },
+  warn:   { bg: 'rgba(232,168,96,0.7)',  bd: '#e8a860' },
+  success:{ bg: 'rgba(82,201,138,0.7)',  bd: '#52c98a' },
+  danger: { bg: 'rgba(224,104,104,0.7)', bd: '#e06868' },
+};
+
+/* 1. Revenue by Branch */
 new Chart(document.getElementById('branchChart'), {
   type: 'bar',
   data: {
     labels: ['Central Hospital', 'Eastside Clinic', 'Westside Clinic'],
     datasets: [{
-      label: 'Revenue ($)',
+      label: 'Revenue',
       data: [229039, 162031, 160179],
-      backgroundColor: ['rgba(56,178,172,0.7)', 'rgba(74,127,189,0.7)', 'rgba(74,127,189,0.5)'],
-      borderColor: ['#38b2ac', '#4a7fbd', '#4a7fbd'],
-      borderWidth: 1,
-      borderRadius: 4
+      backgroundColor: [palette.teal.bg, palette.sky.bg, palette.sky2.bg],
+      borderColor:     [palette.teal.bd, palette.sky.bd, palette.sky.bd],
+      borderWidth: 1, borderRadius: 5, borderSkipped: false
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      ...baseScales(),
-      y: { ticks: { color: tickColor, callback: v => '$' + (v/1000).toFixed(0) + 'K' }, grid: { color: gridColor }, border: { dash: [3,3] } }
-    }
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' $' + ctx.parsed.y.toLocaleString() } } },
+    scales: scales(v => '$' + (v/1000).toFixed(0) + 'K')
   }
 });
 
-// ── 2. PAYMENT STATUS ──
+/* 2. Payment Status */
 new Chart(document.getElementById('paymentChart'), {
   type: 'doughnut',
   data: {
     labels: ['Failed', 'Pending', 'Paid'],
     datasets: [{
       data: [193213, 184612, 173425],
-      backgroundColor: ['rgba(224,112,112,0.8)', 'rgba(232,200,122,0.8)', 'rgba(91,191,138,0.8)'],
-      borderColor: ['#e07070', '#e8c87a', '#5bbf8a'],
-      borderWidth: 1,
-      hoverOffset: 6
+      backgroundColor: [palette.danger.bg, palette.gold.bg, palette.success.bg],
+      borderColor:     [palette.danger.bd, palette.gold.bd, palette.success.bd],
+      borderWidth: 1.5, hoverOffset: 8
     }]
   },
   options: {
@@ -880,31 +971,30 @@ new Chart(document.getElementById('paymentChart'), {
       legend: { position: 'bottom' },
       tooltip: { callbacks: { label: ctx => ' $' + ctx.parsed.toLocaleString() } }
     },
-    cutout: '60%'
+    cutout: '62%'
   }
 });
 
-// ── 3. APPOINTMENT STATUS ──
+/* 3. Appointment Status */
 new Chart(document.getElementById('apptStatusChart'), {
   type: 'doughnut',
   data: {
     labels: ['No-show', 'Scheduled', 'Cancelled', 'Completed'],
     datasets: [{
       data: [52, 51, 51, 46],
-      backgroundColor: ['rgba(224,112,112,0.8)', 'rgba(232,200,122,0.8)', 'rgba(74,127,189,0.8)', 'rgba(91,191,138,0.8)'],
-      borderColor: ['#e07070', '#e8c87a', '#4a7fbd', '#5bbf8a'],
-      borderWidth: 1,
-      hoverOffset: 6
+      backgroundColor: [palette.danger.bg, palette.gold.bg, palette.sky.bg, palette.success.bg],
+      borderColor:     [palette.danger.bd, palette.gold.bd, palette.sky.bd, palette.success.bd],
+      borderWidth: 1.5, hoverOffset: 8
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { position: 'bottom' } },
-    cutout: '60%'
+    cutout: '62%'
   }
 });
 
-// ── 4. TREATMENT VOLUME ──
+/* 4. Treatment Volume */
 new Chart(document.getElementById('treatChart'), {
   type: 'bar',
   data: {
@@ -912,19 +1002,19 @@ new Chart(document.getElementById('treatChart'), {
     datasets: [{
       label: 'Count',
       data: [49, 41, 38, 36, 36],
-      backgroundColor: ['rgba(155,127,212,0.7)','rgba(74,127,189,0.7)','rgba(56,178,172,0.7)','rgba(74,127,189,0.5)','rgba(232,168,122,0.7)'],
-      borderColor: ['#9b7fd4','#4a7fbd','#38b2ac','#4a7fbd','#e8a87a'],
-      borderWidth: 1, borderRadius: 4
+      backgroundColor: [palette.purple.bg, palette.sky.bg, palette.teal.bg, palette.sky2.bg, palette.warn.bg],
+      borderColor:     [palette.purple.bd, palette.sky.bd, palette.teal.bd, palette.sky.bd, palette.warn.bd],
+      borderWidth: 1, borderRadius: 5, borderSkipped: false
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
-    scales: baseScales()
+    scales: scales()
   }
 });
 
-// ── 5. MONTHLY APPOINTMENTS ──
+/* 5. Monthly Appointments */
 new Chart(document.getElementById('monthlyChart'), {
   type: 'line',
   data: {
@@ -932,88 +1022,80 @@ new Chart(document.getElementById('monthlyChart'), {
     datasets: [{
       label: 'Appointments',
       data: [20, 14, 19, 25, 19, 18, 16, 15, 11, 14, 17, 12],
-      borderColor: '#38b2ac',
-      backgroundColor: 'rgba(56,178,172,0.12)',
+      borderColor: '#34d1bf',
+      backgroundColor: 'rgba(52,209,191,0.1)',
       borderWidth: 2,
-      pointBackgroundColor: '#38b2ac',
-      pointRadius: 4,
-      pointHoverRadius: 6,
-      fill: true,
-      tension: 0.4
+      pointBackgroundColor: '#34d1bf',
+      pointBorderColor: '#070d1a',
+      pointBorderWidth: 2,
+      pointRadius: 5, pointHoverRadius: 7,
+      fill: true, tension: 0.45
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
-    scales: baseScales()
+    scales: scales()
   }
 });
 
-// ── 6. DOCTOR WORKLOAD ──
+/* 6. Doctor Workload */
+const workloadVals = [29, 25, 24, 22, 21, 19, 17, 16, 14, 13];
 new Chart(document.getElementById('doctorChart'), {
   type: 'bar',
   data: {
     labels: ['S. Taylor','D. Taylor','A. Davis','J. Smith','J. Davis','L. Wilson','S. Smith','L. Brown','D. Jones','R. Davis'],
     datasets: [{
       label: 'Appointments',
-      data: [29, 25, 24, 22, 21, 19, 17, 16, 14, 13],
-      backgroundColor: data => {
-        const v = [29,25,24,22,21,19,17,16,14,13];
-        return v.map(n => n >= 25 ? 'rgba(224,112,112,0.7)' : n >= 20 ? 'rgba(232,200,122,0.7)' : 'rgba(74,127,189,0.7)');
-      },
-      borderColor: data => {
-        const v = [29,25,24,22,21,19,17,16,14,13];
-        return v.map(n => n >= 25 ? '#e07070' : n >= 20 ? '#e8c87a' : '#4a7fbd');
-      },
-      borderWidth: 1, borderRadius: 4
+      data: workloadVals,
+      backgroundColor: workloadVals.map(n => n >= 25 ? palette.danger.bg : n >= 20 ? palette.gold.bg : palette.sky.bg),
+      borderColor:     workloadVals.map(n => n >= 25 ? palette.danger.bd : n >= 20 ? palette.gold.bd : palette.sky.bd),
+      borderWidth: 1, borderRadius: 5, borderSkipped: false
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
-    scales: baseScales()
+    scales: scales()
   }
 });
 
-// ── 7. INSURANCE ──
+/* 7. Insurance */
 new Chart(document.getElementById('insuranceChart'), {
   type: 'doughnut',
   data: {
     labels: ['MedCare Plus', 'WellnessCorp', 'PulseSecure', 'HealthIndia'],
     datasets: [{
       data: [18, 16, 10, 6],
-      backgroundColor: ['rgba(56,178,172,0.8)','rgba(74,127,189,0.8)','rgba(155,127,212,0.8)','rgba(232,168,122,0.8)'],
-      borderColor: ['#38b2ac','#4a7fbd','#9b7fd4','#e8a87a'],
-      borderWidth: 1, hoverOffset: 6
+      backgroundColor: [palette.teal.bg, palette.sky.bg, palette.purple.bg, palette.warn.bg],
+      borderColor:     [palette.teal.bd, palette.sky.bd, palette.purple.bd, palette.warn.bd],
+      borderWidth: 1.5, hoverOffset: 8
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
     plugins: { legend: { position: 'bottom' } },
-    cutout: '60%'
+    cutout: '62%'
   }
 });
 
-// ── 8. AVG TREATMENT COST ──
+/* 8. Avg Treatment Cost */
 new Chart(document.getElementById('costChart'), {
   type: 'bar',
   data: {
     labels: ['MRI', 'Physiotherapy', 'X-Ray', 'Chemo', 'ECG'],
     datasets: [{
-      label: 'Avg Cost ($)',
+      label: 'Avg Cost',
       data: [3225, 2762, 2699, 2630, 2532],
-      backgroundColor: ['rgba(56,178,172,0.7)','rgba(74,127,189,0.7)','rgba(155,127,212,0.7)','rgba(232,168,122,0.7)','rgba(91,191,138,0.7)'],
-      borderColor: ['#38b2ac','#4a7fbd','#9b7fd4','#e8a87a','#5bbf8a'],
-      borderWidth: 1, borderRadius: 4
+      backgroundColor: [palette.teal.bg, palette.sky.bg, palette.purple.bg, palette.warn.bg, palette.success.bg],
+      borderColor:     [palette.teal.bd, palette.sky.bd, palette.purple.bd, palette.warn.bd, palette.success.bd],
+      borderWidth: 1, borderRadius: 5, borderSkipped: false
     }]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      ...baseScales(),
-      y: { ticks: { color: tickColor, callback: v => '$' + v.toLocaleString() }, grid: { color: gridColor }, border: { dash: [3,3] } }
-    }
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' $' + ctx.parsed.y.toLocaleString() } } },
+    scales: scales(v => '$' + v.toLocaleString())
   }
 });
 </script>
