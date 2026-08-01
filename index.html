@@ -467,6 +467,109 @@ nav.scrolled {
   box-shadow: 0 0 6px var(--teal);
 }
 
+/* ── TABLEAU GALLERY ── */
+.tableau-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+}
+.tableau-card {
+  background: var(--ink-card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.tableau-card:hover {
+  border-color: var(--border-hi);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+}
+.tableau-card.wide { grid-column: 1 / -1; }
+.tableau-figure {
+  position: relative;
+  background: #f4f7fb;
+  cursor: zoom-in;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.tableau-figure img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.tableau-card:hover .tableau-figure img { transform: scale(1.03); }
+.tableau-zoom-hint {
+  position: absolute; top: 0.85rem; right: 0.85rem;
+  display: flex; align-items: center; gap: 0.35rem;
+  padding: 0.3rem 0.6rem; border-radius: 100px;
+  background: rgba(7,13,26,0.72); backdrop-filter: blur(6px);
+  border: 1px solid var(--border-hi);
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--silver);
+  opacity: 0; transition: opacity 0.25s; pointer-events: none;
+}
+.tableau-card:hover .tableau-zoom-hint { opacity: 1; }
+.tableau-fallback {
+  display: none;
+  position: absolute; inset: 0;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.75rem; padding: 2rem; text-align: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(91,155,213,0.05) 0 12px, transparent 12px 24px),
+    var(--ink-raised);
+  color: var(--silver-dim);
+}
+.tableau-fallback .fallback-icon { font-size: 1.6rem; opacity: 0.7; }
+.tableau-fallback .fallback-title {
+  font-size: 0.8rem; font-weight: 600; color: var(--silver);
+  letter-spacing: 0.02em;
+}
+.tableau-fallback code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.72rem; color: var(--teal);
+  background: rgba(52,209,191,0.1);
+  padding: 0.2rem 0.5rem; border-radius: 5px;
+}
+.tableau-caption { padding: 1.25rem 1.5rem 1.4rem; }
+.tableau-caption .tableau-tag {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 0.45rem;
+}
+.tableau-caption h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem; font-weight: 500; color: var(--white);
+  margin-bottom: 0.4rem; line-height: 1.25;
+}
+.tableau-caption p {
+  font-size: 0.8rem; font-weight: 300;
+  color: var(--silver-dim); line-height: 1.7;
+}
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 600;
+  display: none; align-items: center; justify-content: center;
+  padding: 4vh 4vw;
+  background: rgba(4, 8, 16, 0.92);
+  backdrop-filter: blur(10px);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; animation: lbFade 0.25s ease; }
+@keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+.lightbox img {
+  max-width: 100%; max-height: 92vh;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  border: 1px solid var(--border-hi);
+}
+.lightbox-close {
+  position: fixed; top: 1.6rem; right: 1.9rem;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(14,24,40,0.85); border: 1px solid var(--border-hi);
+  color: var(--white); font-size: 1.3rem; line-height: 1;
+  cursor: pointer; transition: background 0.2s, transform 0.2s;
+}
+.lightbox-close:hover { background: rgba(52,209,191,0.2); transform: rotate(90deg); }
+
 /* ── SCROLL REVEAL ── */
 .reveal {
   opacity: 0; transform: translateY(28px);
@@ -487,6 +590,8 @@ nav.scrolled {
   .findings-grid { grid-template-columns: 1fr 1fr; }
   .charts-grid { grid-template-columns: 1fr; }
   .charts-grid .chart-card.wide { grid-column: 1; }
+  .tableau-grid { grid-template-columns: 1fr; }
+  .tableau-card.wide { grid-column: 1; }
   .footer-wrapper { padding: 2rem; }
 }
 @media (max-width: 640px) {
@@ -521,6 +626,7 @@ nav.scrolled {
     <li><a href="#overview" data-section="overview">Overview</a></li>
     <li><a href="#data"     data-section="data">Dataset</a></li>
     <li><a href="#analytics" data-section="analytics">Analytics</a></li>
+    <li><a href="#dashboards" data-section="dashboards">Dashboards</a></li>
     <li><a href="#findings" data-section="findings" class="nav-cta">Findings</a></li>
   </ul>
 </nav>
@@ -764,6 +870,107 @@ nav.scrolled {
 
 <div class="divider"></div>
 
+<!-- ── TABLEAU DASHBOARDS ── -->
+<section id="dashboards">
+<div class="section-wrapper">
+  <div class="section-header">
+    <div class="section-eyebrow">Tableau Workbook</div>
+    <h2 class="section-title reveal">The Published<br/>Tableau Dashboards</h2>
+    <p class="section-body reveal">The source dashboards built in Tableau — the visual foundation behind every insight on this page. Each view connects live to the integrated data warehouse. Click any dashboard to view it full-size.</p>
+  </div>
+  <div class="tableau-grid">
+
+    <div class="tableau-card wide reveal">
+      <figure class="tableau-figure">
+        <img src="images/billing-analytics-dashboard.png" alt="Billing Analytics Dashboard — revenue by hospital branch, payment method and status, and gender/age demographics" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="tableau-fallback">
+          <div class="fallback-icon">🖼️</div>
+          <div class="fallback-title">Screenshot pending</div>
+          <div>Add <code>images/billing-analytics-dashboard.png</code></div>
+        </div>
+        <div class="tableau-zoom-hint">⤢ Click to zoom</div>
+      </figure>
+      <div class="tableau-caption">
+        <div class="tableau-tag">Financial Performance</div>
+        <h3>Billing Analytics Dashboard</h3>
+        <p>Hospital revenue overview by branch, payment method &amp; status, and patient demographics — Central Hospital leads at $229K.</p>
+      </div>
+    </div>
+
+    <div class="tableau-card reveal">
+      <figure class="tableau-figure">
+        <img src="images/treatment-analytics-dashboard.png" alt="Treatment analytics — treatments per month, average cost per treatment type, treatment volume, and revenue by treatment type" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="tableau-fallback">
+          <div class="fallback-icon">🖼️</div>
+          <div class="fallback-title">Screenshot pending</div>
+          <div>Add <code>images/treatment-analytics-dashboard.png</code></div>
+        </div>
+        <div class="tableau-zoom-hint">⤢ Click to zoom</div>
+      </figure>
+      <div class="tableau-caption">
+        <div class="tableau-tag">Clinical Utilization</div>
+        <h3>Treatment Analytics</h3>
+        <p>Monthly treatment volume, average cost and revenue by type — ECG drives the highest total revenue despite the lowest average cost.</p>
+      </div>
+    </div>
+
+    <div class="tableau-card reveal">
+      <figure class="tableau-figure">
+        <img src="images/no-shows-dashboard.png" alt="No-shows dashboard — no-shows over time, by doctor, months with most cancellations, and by reason for visit" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="tableau-fallback">
+          <div class="fallback-icon">🖼️</div>
+          <div class="fallback-title">Screenshot pending</div>
+          <div>Add <code>images/no-shows-dashboard.png</code></div>
+        </div>
+        <div class="tableau-zoom-hint">⤢ Click to zoom</div>
+      </figure>
+      <div class="tableau-caption">
+        <div class="tableau-tag">Operational Efficiency</div>
+        <h3>No-Show &amp; Cancellation Analysis</h3>
+        <p>No-shows over time, by doctor, and by reason for visit — January and April peak, with therapy visits missed most often.</p>
+      </div>
+    </div>
+
+    <div class="tableau-card reveal">
+      <figure class="tableau-figure">
+        <img src="images/billing-insights-dashboard.png" alt="Billing insights — monthly completed vs pending payments and outstanding payments by specialization" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="tableau-fallback">
+          <div class="fallback-icon">🖼️</div>
+          <div class="fallback-title">Screenshot pending</div>
+          <div>Add <code>images/billing-insights-dashboard.png</code></div>
+        </div>
+        <div class="tableau-zoom-hint">⤢ Click to zoom</div>
+      </figure>
+      <div class="tableau-caption">
+        <div class="tableau-tag">Revenue Cycle</div>
+        <h3>Billing Insights</h3>
+        <p>Monthly completed vs. pending payments and outstanding balances by specialization — Pediatrics carries the largest pending balance.</p>
+      </div>
+    </div>
+
+    <div class="tableau-card reveal">
+      <figure class="tableau-figure">
+        <img src="images/patient-treatment-analytics-dashboard.png" alt="Patient and treatment analytics — treatment heatmap by age and type, average treatment cost by insurance provider, and patients by insurance provider" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="tableau-fallback">
+          <div class="fallback-icon">🖼️</div>
+          <div class="fallback-title">Screenshot pending</div>
+          <div>Add <code>images/patient-treatment-analytics-dashboard.png</code></div>
+        </div>
+        <div class="tableau-zoom-hint">⤢ Click to zoom</div>
+      </figure>
+      <div class="tableau-caption">
+        <div class="tableau-tag">Patient Demographics</div>
+        <h3>Patient &amp; Treatment Analytics</h3>
+        <p>Age × treatment-type heatmap, average cost by insurance provider, and payer mix — MedCare Plus and WellnessCorp dominate coverage.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<div class="divider"></div>
+
 <!-- ── FINDINGS ── -->
 <section id="findings">
 <div class="section-wrapper">
@@ -814,6 +1021,12 @@ nav.scrolled {
 </section>
 
 <div class="divider"></div>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="Expanded Tableau dashboard"/>
+</div>
 
 <!-- ── FOOTER ── -->
 <footer>
@@ -898,6 +1111,34 @@ const counterObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.3 });
 document.querySelectorAll('.stats-row').forEach(r => counterObserver.observe(r));
+
+/* ── TABLEAU LIGHTBOX ── */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+function openLightbox(src, alt) {
+  lightboxImg.src = src;
+  lightboxImg.alt = alt || 'Expanded Tableau dashboard';
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.tableau-figure').forEach(fig => {
+  fig.addEventListener('click', () => {
+    const img = fig.querySelector('img');
+    // Only open if the screenshot actually loaded
+    if (img && img.style.display !== 'none' && img.complete && img.naturalWidth > 0) {
+      openLightbox(img.currentSrc || img.src, img.alt);
+    }
+  });
+});
+lightbox.addEventListener('click', e => { if (e.target !== lightboxImg) closeLightbox(); });
+lightboxClose.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
 
 /* ── CHART DEFAULTS ── */
 Chart.defaults.color = '#7a95b5';
