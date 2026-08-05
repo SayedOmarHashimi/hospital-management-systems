@@ -438,6 +438,96 @@ nav.scrolled {
   color: var(--silver-dim); line-height: 1.7;
 }
 
+/* ── DOWNLOADS ── */
+.download-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+}
+.download-card {
+  background: var(--ink-card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.6rem 1.75rem;
+  display: flex; flex-direction: column;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
+}
+.download-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(52,209,191,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.download-card:hover {
+  border-color: var(--border-hi); transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.download-card.wide { grid-column: 1 / -1; }
+.download-head {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem;
+}
+.download-file-icon {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em;
+  background: rgba(52,209,191,0.12); color: var(--teal);
+  border: 1px solid rgba(52,209,191,0.25);
+}
+.download-name {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--white);
+}
+.download-meta {
+  font-size: 0.72rem; color: var(--silver-dim); margin-top: 0.1rem;
+}
+.download-card p {
+  font-size: 0.8rem; font-weight: 300; color: var(--silver-dim);
+  line-height: 1.65; margin-bottom: 1.1rem; flex-grow: 1;
+}
+.download-checksum {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.6rem; color: var(--silver-dim);
+  background: rgba(91,155,213,0.06); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.5rem 0.65rem;
+  margin-bottom: 1.1rem; word-break: break-all; line-height: 1.5;
+}
+.download-checksum span {
+  display: block; color: var(--teal); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem;
+  font-family: var(--font-body); font-size: 0.58rem;
+}
+.download-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.6rem 1rem; border-radius: var(--radius-sm);
+  background: rgba(52,209,191,0.12); border: 1px solid rgba(52,209,191,0.3);
+  color: var(--teal); text-decoration: none;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.download-btn:hover { background: rgba(52,209,191,0.22); border-color: var(--teal); }
+.download-btn:active { transform: scale(0.98); }
+.download-all {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.25rem;
+}
+.download-all .download-btn { background: rgba(232,200,106,0.12); border-color: rgba(232,200,106,0.3); color: var(--gold); }
+.download-all .download-btn:hover { background: rgba(232,200,106,0.22); border-color: var(--gold); }
+.download-all .download-btn.secondary { background: rgba(91,155,213,0.1); border-color: var(--border-hi); color: var(--silver); }
+.download-all .download-btn.secondary:hover { background: rgba(91,155,213,0.18); }
+.download-all-text h3 {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 500;
+  color: var(--white); margin-bottom: 0.35rem;
+}
+.download-all-text p { font-size: 0.82rem; font-weight: 300; color: var(--silver-dim); line-height: 1.7; max-width: 520px; margin: 0; }
+.download-all-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.download-note {
+  margin-top: 1.75rem; font-size: 0.78rem; font-weight: 300;
+  color: var(--silver-dim); line-height: 1.75;
+  display: flex; align-items: flex-start; gap: 0.6rem;
+}
+.download-note code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.72rem; color: var(--teal);
+  background: rgba(52,209,191,0.1); padding: 0.1rem 0.4rem; border-radius: 5px;
+}
+
 /* ── FOOTER ── */
 .footer-wrapper {
   max-width: 1160px; margin: 0 auto;
@@ -592,6 +682,7 @@ nav.scrolled {
   .charts-grid .chart-card.wide { grid-column: 1; }
   .tableau-grid { grid-template-columns: 1fr; }
   .tableau-card.wide { grid-column: 1; }
+  .download-grid { grid-template-columns: 1fr 1fr; }
   .footer-wrapper { padding: 2rem; }
 }
 @media (max-width: 640px) {
@@ -606,6 +697,7 @@ nav.scrolled {
   .stats-row { grid-template-columns: 1fr 1fr; }
   .dataset-grid { grid-template-columns: 1fr; }
   .findings-grid { grid-template-columns: 1fr; }
+  .download-grid { grid-template-columns: 1fr; }
   .footer-wrapper { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
 }
 </style>
@@ -627,6 +719,7 @@ nav.scrolled {
     <li><a href="#data"     data-section="data">Dataset</a></li>
     <li><a href="#analytics" data-section="analytics">Analytics</a></li>
     <li><a href="#dashboards" data-section="dashboards">Dashboards</a></li>
+    <li><a href="#downloads" data-section="downloads">Data</a></li>
     <li><a href="#findings" data-section="findings" class="nav-cta">Findings</a></li>
   </ul>
 </nav>
@@ -971,6 +1064,106 @@ nav.scrolled {
 
 <div class="divider"></div>
 
+<!-- ── DOWNLOADS ── -->
+<section id="downloads">
+<div class="section-wrapper">
+  <div class="section-header">
+    <div class="section-eyebrow">Source Data</div>
+    <h2 class="section-title reveal">Download the Raw Datasets</h2>
+    <p class="section-body reveal">Every chart and dashboard on this page is built directly from these five source CSV files. Download them individually or as a set — each carries a published SHA-256 checksum so you can verify the file you receive is byte-for-byte identical to the source and hasn't been altered in transit.</p>
+  </div>
+
+  <div class="download-grid">
+
+    <div class="download-card reveal">
+      <div class="download-head">
+        <div class="download-file-icon">CSV</div>
+        <div>
+          <div class="download-name">Patients</div>
+          <div class="download-meta">50 records · 11 fields · 5.5 KB</div>
+        </div>
+      </div>
+      <p>Demographics, registration dates, insurance provider, and contact details for every patient in the system.</p>
+      <div class="download-checksum"><span>SHA-256</span>fd9b8b0ac849f71e95fcb618f3f42ce51ddc0f53cf890364b70d5b11d77fc3ff</div>
+      <a class="download-btn" href="data/patients.csv" download="patients.csv">⬇ Download patients.csv</a>
+    </div>
+
+    <div class="download-card reveal">
+      <div class="download-head">
+        <div class="download-file-icon">CSV</div>
+        <div>
+          <div class="download-name">Doctors</div>
+          <div class="download-meta">10 records · 8 fields · 0.9 KB</div>
+        </div>
+      </div>
+      <p>Physician roster with specialization, hospital branch, years of experience, and contact information.</p>
+      <div class="download-checksum"><span>SHA-256</span>6e431cc8613eeefa5360c05b64da135081cdae7150c630f0d868043f4a38d64e</div>
+      <a class="download-btn" href="data/doctors.csv" download="doctors.csv">⬇ Download doctors.csv</a>
+    </div>
+
+    <div class="download-card reveal">
+      <div class="download-head">
+        <div class="download-file-icon">CSV</div>
+        <div>
+          <div class="download-name">Appointments</div>
+          <div class="download-meta">200 records · 7 fields · 10.6 KB</div>
+        </div>
+      </div>
+      <p>Scheduled visits linking patients to doctors, with date, time, reason for visit, and status.</p>
+      <div class="download-checksum"><span>SHA-256</span>f622eab3e2c89e3a15d72e37ebfc6fc9eebc374feee0b8ad12ec6658badf0573</div>
+      <a class="download-btn" href="data/appointments.csv" download="appointments.csv">⬇ Download appointments.csv</a>
+    </div>
+
+    <div class="download-card reveal">
+      <div class="download-head">
+        <div class="download-file-icon">CSV</div>
+        <div>
+          <div class="download-name">Treatments</div>
+          <div class="download-meta">200 records · 6 fields · 10.8 KB</div>
+        </div>
+      </div>
+      <p>Clinical procedures tied to each appointment, including treatment type, description, cost, and date.</p>
+      <div class="download-checksum"><span>SHA-256</span>e686d31fee336827c642b9f06962491e848758799c13c336ce13604772084628</div>
+      <a class="download-btn" href="data/treatments.csv" download="treatments.csv">⬇ Download treatments.csv</a>
+    </div>
+
+    <div class="download-card reveal">
+      <div class="download-head">
+        <div class="download-file-icon">CSV</div>
+        <div>
+          <div class="download-name">Billing</div>
+          <div class="download-meta">200 records · 7 fields · 9.8 KB</div>
+        </div>
+      </div>
+      <p>Financial records per treatment, with amount, payment method, and payment status for revenue analysis.</p>
+      <div class="download-checksum"><span>SHA-256</span>d0136e32868a8a850c8aeb12c7642d7007786960a63a72c13e436c4af894521a</div>
+      <a class="download-btn" href="data/billing.csv" download="billing.csv">⬇ Download billing.csv</a>
+    </div>
+
+    <div class="download-card wide reveal">
+      <div class="download-all">
+        <div class="download-all-text">
+          <h3>Grab everything at once</h3>
+          <p>Download all five datasets bundled together, or pull the checksum manifest to verify each file independently with a single command.</p>
+        </div>
+        <div class="download-all-actions">
+          <a class="download-btn" id="downloadAllBtn" href="#downloads">⬇ Download all datasets</a>
+          <a class="download-btn secondary" href="data/SHA256SUMS" download="SHA256SUMS">⬇ Checksum manifest</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="download-note reveal">
+    <span>🔒</span>
+    <span><strong>Verify your download:</strong> after downloading, confirm integrity from a terminal with <code>sha256sum -c SHA256SUMS</code> (or <code>shasum -a 256 -c SHA256SUMS</code> on macOS) in the folder containing the files. A matching hash guarantees the data is complete and unmodified.</span>
+  </p>
+</div>
+</section>
+
+<div class="divider"></div>
+
 <!-- ── FINDINGS ── -->
 <section id="findings">
 <div class="section-wrapper">
@@ -1139,6 +1332,33 @@ document.querySelectorAll('.tableau-figure').forEach(fig => {
 lightbox.addEventListener('click', e => { if (e.target !== lightboxImg) closeLightbox(); });
 lightboxClose.addEventListener('click', closeLightbox);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+
+/* ── DOWNLOAD ALL ── */
+const downloadAllBtn = document.getElementById('downloadAllBtn');
+if (downloadAllBtn) {
+  const datasetFiles = [
+    'data/patients.csv',
+    'data/doctors.csv',
+    'data/appointments.csv',
+    'data/treatments.csv',
+    'data/billing.csv'
+  ];
+  downloadAllBtn.addEventListener('click', e => {
+    e.preventDefault();
+    // Trigger each file download in sequence; a small stagger keeps
+    // browsers from collapsing the clicks into a single download.
+    datasetFiles.forEach((path, i) => {
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = path;
+        a.download = path.split('/').pop();
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }, i * 400);
+    });
+  });
+}
 
 /* ── CHART DEFAULTS ── */
 Chart.defaults.color = '#7a95b5';
